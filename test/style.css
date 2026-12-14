@@ -481,3 +481,6 @@ h1 { font-size: clamp(2.5rem, 5.4vw, 3.9rem); }
   header.site nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; margin-top: .6rem; border-top: 1px solid var(--line); }
   header.site #menu { justify-content: center; gap: 2.6rem; padding: .35rem 0; }
 }
+
+/* MENYN stannar inte kvar: den scrollar bort med sidan (knappar finns i mobilraden längst ner) */
+header.site { position: relative; }
