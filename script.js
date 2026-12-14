@@ -189,3 +189,9 @@ const HOURS = { 1: [7, 16], 2: [7, 16], 3: [7, 16], 4: [7, 16], 5: [7, 16] }; //
   });
 })();
 $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
+
+/* Innehållet tonar in lugnt när man scrollar dit (inte vid "minska rörelse") */
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const rvIo = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rvIo.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  $$("main section:not(.hero) .head, .services > *, .gal > *, .steps > *, .quotes > *").forEach((el) => { el.classList.add("rv"); rvIo.observe(el); });
+}

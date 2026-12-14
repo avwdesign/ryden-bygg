@@ -46,7 +46,7 @@
 
 /* ---------- 2. GRUND ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
 body { font: 400 1.0625rem/1.65 var(--font); color: var(--ink); background: var(--bg); padding-bottom: 76px; /* plats för mobilraden */ }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -110,7 +110,8 @@ section { padding-block: var(--section); }
 
 /* ---------- 4. SIDHUVUD & MENY ---------- */
 header.site {
-  position: sticky; top: 0; z-index: 50;
+  position: relative; z-index: 50; /* scrollar bort med sidan; knapparna finns i mobilraden */
+  border-top: 4px solid var(--wood);
   background: rgba(247, 245, 240, .92); backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s;
 }
@@ -401,7 +402,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .about { grid-template-columns: 1.15fr 1fr; gap: 4.5rem; }
   .team { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
-  .faq-grid .head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .faq-grid .head { position: sticky; top: 2rem; }
   .contact { grid-template-columns: 1fr 1.25fr; gap: 4.5rem; }
   .fgrid { grid-template-columns: 1.6fr 1fr 1.2fr 1fr; }
 }
@@ -437,3 +438,45 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   header.site .logo { white-space: nowrap; font-size: 1.1rem; }
   .nav { gap: .6rem; }
 }
+
+/* =========================================================
+   16. HERO-MOSAIK: fyra bilder som direkt visar vad Rydén gör
+   ========================================================= */
+.hero-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 150px 150px; gap: .7rem; }
+.tile { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--green-dark); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.tile:hover img { transform: scale(1.06); }
+.tile span { position: absolute; left: .7rem; bottom: .7rem; padding: .3rem .8rem; border-radius: 999px; background: rgba(20, 39, 27, .86); color: #fff; font-weight: 650; font-size: .88rem; letter-spacing: .01em; transition: background .3s; }
+.tile:hover span { background: var(--wood); color: var(--green-dark); }
+.tile span::after { content: " →"; opacity: 0; transition: opacity .3s; }
+.tile:hover span::after { opacity: 1; }
+.t2 { animation-delay: .12s; } .t3 { animation-delay: .24s; } .t4 { animation-delay: .36s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (min-width: 960px) {
+  .hero-mosaic { grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(6, 1fr); height: clamp(420px, 38vw, 520px); }
+  .t1 { grid-column: 1; grid-row: 1 / 5; }
+  .t4 { grid-column: 1; grid-row: 5 / 7; }
+  .t2 { grid-column: 2; grid-row: 1 / 3; }
+  .t3 { grid-column: 2; grid-row: 3 / 7; }
+}
+
+/* Innehåll tonar in lugnt när man scrollar dit */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+/* =========================================================
+   17. SIDHUVUD SOM BREVHUVUD (dator): logga + kontakt överst,
+   menyn på en egen rad under. Scrollar bort med sidan.
+   ========================================================= */
+@media (min-width: 1100px) {
+  header.site .nav { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 2rem; min-height: 0; padding-top: .9rem; }
+  header.site .logo { grid-column: 1; grid-row: 1; }
+  header.site .logo span { font-size: 1.35rem; }
+  header.site .nav-cta { grid-column: 2; grid-row: 1; }
+  header.site .nav-phone { display: inline-flex; }
+  header.site nav { grid-column: 1 / -1; grid-row: 2; margin-top: .9rem; border-top: 1px solid var(--line); }
+  header.site #menu { gap: 2.4rem; padding: .55rem 0; }
+  header.site #menu a { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 650; }
+}
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+@media (max-width: 959px) { .hero-grid { gap: 1.6rem; } .hero-mosaic { order: -1; grid-template-rows: 104px 104px; } .tile span { font-size: .8rem; padding: .25rem .65rem; left: .5rem; bottom: .5rem; } }
