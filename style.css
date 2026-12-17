@@ -549,3 +549,17 @@ header.site { background: var(--paper); backdrop-filter: none; }
   header.site #menu a { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 600; }
   header.site #menu a[aria-current="page"] { background-size: 100% 2px; color: var(--green); }
 }
+
+/* ---------- Snabb info: brev från byggmästaren (2026-12-17) ---------- */
+.letter { background: var(--paper); }
+.letter-grid { display: grid; gap: 2rem 4rem; }
+.letter-paper { background: #fffdf8; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid #e2d8c6; box-shadow: 0 1px 0 #e2d8c6, 0 6px 0 -3px #fffdf8, 0 6px 0 -2px #e2d8c6; max-width: 40rem; }
+.letter-paper h2 { font-style: italic; margin-bottom: .9rem; }
+.letter-paper p + p { margin-top: .8rem; }
+.letter-paper .sign { margin-top: 1.4rem; font: italic 1.5rem/1.2 var(--font-head); color: var(--green-dark); }
+.letter-paper .sign span { display: block; font: 400 .9rem var(--font); font-style: normal; color: var(--muted); margin-top: .2rem; }
+.letter-side h3 { font-size: 1.1rem; margin-top: 1.2rem; }
+.letter-side h3:first-child { margin-top: 0; }
+.letter-side p { color: var(--muted); }
+.letter-side a { color: var(--green-dark); font-weight: 600; }
+@media (min-width: 900px) { .letter-grid { grid-template-columns: 1.6fr 1fr; align-items: center; } .letter-side { border-left: 2px solid var(--wood); padding-left: 2rem; } }
