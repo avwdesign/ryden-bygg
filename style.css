@@ -563,3 +563,35 @@ header.site { background: var(--paper); backdrop-filter: none; }
 .letter-side p { color: var(--muted); }
 .letter-side a { color: var(--green-dark); font-weight: 600; }
 @media (min-width: 900px) { .letter-grid { grid-template-columns: 1.6fr 1fr; align-items: center; } .letter-side { border-left: 2px solid var(--wood); padding-left: 2rem; } }
+
+/* ---------- Mer grönt: detaljer och rutor (2026-12-17, användarens önskan) ---------- */
+header.site { border-top: 5px solid var(--green); }
+.hero h1 { color: var(--green); }
+.hero .sub strong, .hero .sub b { color: var(--green-2); }
+.tile span { background: var(--green); }
+/* Brevet: grön kant överst, grön ruta bredvid */
+.letter-paper { border-top: 4px solid var(--green-2); }
+.letter-side { background: var(--green); color: var(--on-dark); padding: 1.5rem 1.6rem; border-radius: 4px; }
+.letter-side h3 { color: var(--wood-light); }
+.letter-side p { color: var(--on-dark-muted); }
+.letter-side a { color: var(--on-dark); }
+@media (min-width: 900px) { .letter-side { border-left: 0; padding-left: 1.8rem; } }
+/* Prislistan: gröna priser och länkar */
+.plist h3 { color: var(--green); }
+.plist .pr b { color: var(--green-2); }
+.plist .more { color: var(--green-2); font-weight: 600; }
+.note { border-left: 3px solid var(--green-2); padding-left: .8rem; }
+/* Så går det till: mörkgrönt avsnitt */
+.green-band { background: var(--green-dark); color: var(--on-dark); }
+.green-band h2 { color: var(--on-dark); }
+.green-band .flow li { color: var(--on-dark-muted); border-left-color: var(--wood); }
+.green-band .flow b { color: var(--wood-light); }
+.green-band .creds { color: var(--on-dark-muted); border-top: 1px solid rgba(255,255,255,.15); padding-top: 1rem; }
+.green-band :focus-visible { outline-color: var(--wood-light); }
+/* Undersidor: grön rubrik och grön linje under */
+.page-top h1 { color: var(--green); }
+.page-top .head { border-bottom: 3px solid var(--green-2); padding-bottom: 1rem; }
+.green-band { background: var(--green-2); }
+.letter-side { background: var(--green-2); }
+.plist { border-top: 3px solid var(--green-2); }
+.hero h1 { color: var(--green-2); }
