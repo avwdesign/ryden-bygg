@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Räkna på priset | Rydén Bygg</title>
+  <meta name="description" content="Räkna ut ett ungefärligt pris för badrum, kök, tillbyggnad eller altan, med ROT-avdrag.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://avwdesign.github.io/ryden-bygg/sv/priser.html">
+  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/ryden-bygg/prices.html">
+  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/ryden-bygg/sv/priser.html">
+  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/ryden-bygg/prices.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Räkna på priset | Rydén Bygg">
+  <meta property="og:description" content="Räkna ut ett ungefärligt pris för badrum, kök, tillbyggnad eller altan, med ROT-avdrag.">
+  <meta property="og:url" content="https://avwdesign.github.io/ryden-bygg/sv/priser.html">
+  <meta property="og:image" content="https://avwdesign.github.io/ryden-bygg/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f3ede2">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script src="../script.js?v=2" defer></script>
+</head>
+<body id="top">
+<p class="demo-bar">Demo: påhittat företag med exempelpriser. <a href="https://avwdesign.github.io/sv/">Byggd av AvW Design</a></p>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img src="../images/logo.svg" width="40" height="40" alt="">
+      <span>Rydén Bygg<small>Renovering &amp; tillbyggnad</small></span>
+    </a>
+    <nav aria-label="Huvudmeny">
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
+      <ul id="menu">
+        <li><a href="index.html">Tjänster</a></li>
+        <li><a href="projekt.html">Projekt</a></li>
+        <li><a href="priser.html" aria-current="page">Räkna pris</a></li>
+        <li><a href="om.html">Om oss</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>018-555 01 80</a>
+      <a class="lang" href="../prices.html" hreflang="en" lang="en">English</a>
+      <a class="btn acc sm" href="kontakt.html">Boka platsbesök</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-top">
+  <div class="wrap">
+    <div class="head">
+      <h1>Räkna på priset</h1>
+      <p class="lead">Ett ungefärligt pris på några sekunder. Det exakta priset får du efter ett gratis platsbesök.</p>
+    </div>
+    <div class="calc">
+      <form class="box calc-form" id="calc">
+        <div class="f">
+          <label for="ty">Typ av projekt</label>
+          <select id="ty">
+            <option value="25000,38000,0.5" data-svc="bath">Badrum</option>
+            <option value="12000,22000,0.35" data-svc="kitchen">Kök</option>
+            <option value="28000,42000,0.4" data-svc="extension">Tillbyggnad</option>
+            <option value="2800,5500,0.45" data-svc="deck">Altan</option>
+            <option value="15000,24000,0.4" data-svc="deck">Uterum</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="m2">Yta: <b id="mv">6</b> m²</label>
+          <input id="m2" type="range" min="2" max="60" value="6">
+        </div>
+        <fieldset class="f">
+          <legend>Standard</legend>
+          <div class="seg">
+            <label><input type="radio" name="std" value="0.9"><span>Bas</span></label>
+            <label><input type="radio" name="std" value="1" checked><span>Mellan</span></label>
+            <label><input type="radio" name="std" value="1.3"><span>Premium</span></label>
+          </div>
+        </fieldset>
+        <div class="f">
+          <label for="rot">ROT-avdrag</label>
+          <select id="rot">
+            <option value="0">Räkna utan ROT</option>
+            <option value="1" selected>En person i hushållet</option>
+            <option value="2">Två personer i hushållet</option>
+          </select>
+        </div>
+      </form>
+      <div class="result" aria-live="polite">
+        <p class="result-label">Ungefärligt pris efter ROT-avdrag</p>
+        <p class="result-big" id="er">–</p>
+        <dl class="result-rows">
+          <div><dt>Pris före ROT</dt><dd id="er-before">–</dd></div>
+          <div><dt>ROT-avdrag ca</dt><dd id="er-rot">–</dd></div>
+        </dl>
+        <p class="result-fine">Exempelpriser med material, inte ett erbjudande. ROT är 30&nbsp;% av arbetskostnaden, högst 50&nbsp;000 kr per person och år. Kolla aktuella regler hos Skatteverket.</p>
+        <a class="btn acc full" href="kontakt.html" id="calc-cta">Få ett fast pris</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Rydén Bygg AB</b> · Byggargatan 7, 753 20 Uppsala · <a href="tel:+46185550180">018-555 01 80</a> · Mån–fre 07–16</p><p>Org.nr 556000-0000 · F-skatt · Ansvarsförsäkrad</p>
+    <p class="legal">© <span class="y"></span> Rydén Bygg AB. Demosajt: påhittat företag, alla uppgifter är exempel. <a href="https://avwdesign.github.io/sv/">Byggd av AvW Design</a></p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn line-dark" href="tel:+46185550180"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Ring</a>
+  <a class="btn acc" href="kontakt.html">Boka platsbesök</a>
+</div>
+</body>
+</html>

@@ -68,29 +68,15 @@ const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* 3. AKTIV MENYLÄNK: markerar avsnittet som syns (Krug: "var är jag?") */
-const navLinks = $$("#menu a");
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    const target = entry.target.id ? "#" + entry.target.id : null;
-    navLinks.forEach((link) => {
-      const on = link.getAttribute("href") === target;
-      link.classList.toggle("active", on);
-      if (on) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
-    });
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-$$("main section").forEach((s) => observer.observe(s));
+/* 3. AKTIV MENYLÄNK: sidan man är på har aria-current="page" direkt i HTML (Krug: "var är jag?") */
 
-/* 4. "BEGÄR OFFERT"-LÄNKAR: väljer rätt projekttyp i formuläret */
+/* 4. "BEGÄR OFFERT"-LÄNKAR: länken har ?typ=bath osv. Kontaktsidan läser den och väljer rätt projekttyp. */
 const serviceSelect = $("#service");
-$$("[data-service]").forEach((link) => {
-  link.addEventListener("click", () => { serviceSelect.value = link.dataset.service; });
-});
+const typ = new URLSearchParams(location.search).get("typ");
+if (serviceSelect && typ && [...serviceSelect.options].some((o) => o.value === typ)) serviceSelect.value = typ;
 
-/* 5. PROJEKTFILTER */
-$("#pf").addEventListener("click", (e) => {
+/* 5. PROJEKTFILTER (bara på projektsidan) */
+if ($("#pf")) $("#pf").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   $$("#pf button").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -103,7 +89,7 @@ $("#pf").addEventListener("click", (e) => {
    Kontrollera aktuella regler hos Skatteverket innan sidan används på riktigt. */
 const ROT_RATE = 0.30;
 const ROT_MAX_PER_PERSON = 50000;
-const ty = $("#ty"), m2 = $("#m2"), rot = $("#rot");
+const ty = $("#ty"), m2 = $("#m2"), rot = $("#rot"), calcCta = $("#calc-cta");
 
 function priceFor(perM2, area, std, labourShare, persons) {
   const total = perM2 * area * std;
@@ -124,15 +110,14 @@ function estimate() {
   $("#er-before").textContent = kr(a.total) + " – " + kr(b.total);
   $("#er-rot").textContent = persons ? "− " + kr(a.deduction) + " – " + kr(b.deduction) : T.notIncl;
   $(".result-label").textContent = persons ? T.labelRot : T.label;
+  // "Få ett fast pris" skickar med projekttypen till kontaktsidan (data-svc, samma på båda språken)
+  calcCta.href = calcCta.getAttribute("href").split("?")[0] + "?typ=" + (ty.options[ty.selectedIndex].dataset.svc || "");
 }
-$("#calc").addEventListener("input", estimate);
-$("#calc").addEventListener("submit", (e) => e.preventDefault()); // Enter ska inte ladda om sidan
-estimate();
-
-// "Få ett fast pris" fyller i projekttypen i formuläret (data-svc på alternativen, samma på båda språken)
-$("#calc-cta").addEventListener("click", () => {
-  serviceSelect.value = ty.options[ty.selectedIndex].dataset.svc || "";
-});
+if ($("#calc")) {
+  $("#calc").addEventListener("input", estimate);
+  $("#calc").addEventListener("submit", (e) => e.preventDefault()); // Enter ska inte ladda om sidan
+  estimate();
+}
 
 /* 7. FORMULÄRKONTROLL (fungerar för alla formulär med data-form) */
 const rules = {
@@ -193,5 +178,5 @@ $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
 /* Innehållet tonar in lugnt när man scrollar dit (inte vid "minska rörelse") */
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const rvIo = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rvIo.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-  $$("main section:not(.hero) .head, .services > *, .gal > *, .steps > *, .quotes > *").forEach((el) => { el.classList.add("rv"); rvIo.observe(el); });
+  $$(".gal > *").forEach((el) => { el.classList.add("rv"); rvIo.observe(el); });
 }
