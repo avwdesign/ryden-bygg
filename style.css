@@ -596,7 +596,7 @@ header.site { border-top: 5px solid var(--green); }
 .plist { border-top: 3px solid var(--green-2); }
 .hero h1 { color: var(--green-2); }
 
-/* ---------- Ännu mer grönt: grönt brevhuvud, grönt block bakom bilderna, gröna bockar (2026-12-17) ---------- */
+/* ---------- Ännu mer grönt: grönt brevhuvud, gröna bockar (2026-12-17) ---------- */
 header.site { background: var(--green); border-top-color: var(--wood); color: var(--on-dark); }
 header.site .logo { color: var(--on-dark); }
 header.site .logo small { color: var(--wood-light); }
@@ -610,10 +610,6 @@ header.site :focus-visible { outline-color: var(--wood-light); }
   header.site #menu a { color: var(--on-dark); }
   header.site #menu a[aria-current="page"] { color: var(--wood-light); }
 }
-/* Grönt block bakom bilderna */
-.hero-mosaic { position: relative; isolation: isolate; }
-.hero-mosaic::before { content: ""; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem; background: var(--green-2); border-radius: 4px; z-index: -1; }
-@media (max-width: 959px) { .hero-mosaic::before { inset: .6rem -.6rem -.6rem .6rem; } .hero-mosaic { margin-right: .6rem; margin-bottom: .6rem; } }
 /* Gröna bockar i heron */
 .hero-checks { list-style: none; margin: 1rem 0 1.5rem; padding: 0; display: grid; gap: .45rem; }
 .hero-checks li { position: relative; padding-left: 2rem; font-size: 1.08rem; color: var(--ink); }
